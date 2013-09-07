@@ -19,7 +19,7 @@ A vagrant configured anaconda project looks like this
                 "address": "192.168.5.10",  // guest machine IP address
             },
             "python_interpreter": "/home/vagrant/.virtualenvs/MyProject/bin/python",  // on guest machine
-            "extra_paths":  // on guest machine
+            "extra_paths":
             [
                 "/usr/share/openerp"  // on guest machine
             ] 
@@ -45,7 +45,7 @@ Then you can configure your anaconda to use this port in your local host to conn
 ```json
     ...
     "network": {
-        "mode": "forwarded".
+        "mode": "forwarded",
         "port": 9999
     },
 ```
