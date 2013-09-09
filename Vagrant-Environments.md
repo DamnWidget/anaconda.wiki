@@ -17,6 +17,7 @@ A vagrant configured anaconda project looks like this
             "network": {
                 "mode": "private",          // configured vagrant network mode
                 "address": "192.168.5.10",  // guest machine IP address
+                "port": 19360               // guest machine port
             },
             "python_interpreter": "/home/vagrant/.virtualenvs/MyProject/bin/python",  // on guest machine
             "extra_paths":
@@ -37,7 +38,7 @@ Vagrant support works only when vagrant network is properly configured, the poss
 Forwarded ports allow you to access a port on your host machine and have all data forwarded to a port on the guest machine, over either TCP or UDP. Configure one is as easy as set the right configuration in your `Vagranfile`:
 
 ```ruby
-config.vm.network :forwarded_port, guest: 9090, host: 9999
+config.vm.network :forwarded_port, guest: 1936, host: 19360
 ```
 
 Then you can configure your anaconda to use this port in your local host to connect to the guest machine jsonserver:
@@ -46,11 +47,9 @@ Then you can configure your anaconda to use this port in your local host to conn
     ...
     "network": {
         "mode": "forwarded",
-        "port": 9999
+        "port": 1936
     },
 ```
-
-The only problem with this method is that in case the running jsonserver in the guest machine get stuck or crash without cleaning the resources in a proper way, the reconnection can take longest than with private and public configurations because the anaconda plugin has to wait until the server port get cleaned in the guest machine.
 
 ### Private Networks
 
@@ -65,7 +64,8 @@ You have to specify a vagrant netowork configuration in your anaconda configurat
     ...
     "network": {
         "mode": "private",
-        "address": "192.168.5.10"
+        "address": "192.168.5.10",
+        "port": 1936
     },
 ```
 
@@ -82,7 +82,8 @@ In this case we don't have to specify the address of our guest machine in the an
 ```json
     ...
     "network": {
-        "mode": "public"
+        "mode": "public",
+        "port": 1936
     },
 ```
 
