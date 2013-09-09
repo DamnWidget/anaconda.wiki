@@ -65,7 +65,7 @@ You have to specify a vagrant netowork configuration in your anaconda configurat
     "network": {
         "mode": "private",
         "address": "192.168.5.10",
-        "port": 1936
+        "port": 19360
     },
 ```
 
@@ -83,7 +83,7 @@ In this case we don't have to specify the address of our guest machine in the an
     ...
     "network": {
         "mode": "public",
-        "port": 1936
+        "port": 19360
     },
 ```
 
