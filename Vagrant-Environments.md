@@ -18,12 +18,7 @@ A vagrant configured anaconda project looks like this
                 "mode": "private",          // configured vagrant network mode
                 "address": "192.168.5.10",  // guest machine IP address
                 "port": 19360               // guest machine port
-            },
-            "python_interpreter": "/home/vagrant/.virtualenvs/MyProject/bin/python",  // on guest machine
-            "extra_paths":
-            [
-                "/usr/share/openerp"  // on guest machine
-            ] 
+            }
         }       
     }
 }
