@@ -1,5 +1,9 @@
 Welcome to the anaconda wiki, in this page you will find information related with anaconda Sublime Text 3 plugin and it's configuration.
 
+# Help and reference
+
+#### [PEP8 autoformat errors support list](https://github.com/DamnWidget/anaconda/wiki/PEP8-autoformat-error-list)
+
 # Advanced Topics
 
 Anaconda advanced use or configuration topics
