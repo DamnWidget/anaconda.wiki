@@ -3,6 +3,7 @@ Welcome to the anaconda wiki, in this page you will find information related wit
 # Help and reference
 
 #### [PEP8 autoformat errors support list](https://github.com/DamnWidget/anaconda/wiki/PEP8-autoformat-error-list)
+#### [Linting theme customization](https://github.com/DamnWidget/anaconda/wiki/Linting-theme-customization)
 
 # Advanced Topics
 
