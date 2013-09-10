@@ -1,8 +1,36 @@
 Anaconda can use vagrant boxes environments to lint and complete your code. Some IDE utilities will not work when vagrant environments are in use, for example the Goto IDE command will not work if you try to go to a file that is stored in the vagrant box.
 
-Anaconda will copy itself in your guest machine shared folder and execute a python interpreter (it can be a virtualenv) in the guest machine that will run the anaconda jsonserver process.
+## Vagrant guest machine preparation
 
-## Anaconda vagrant configuration
+In order to use remote python interpreters living on guest vagrant machines with anaconda the user has to prepare the guest environment first following the next steps.
+
+### Clone anaconda in the guest machine
+
+Your guest machine is going to use a modified version of `anaconda_lib` and anaconda's `jsonserver` which you can just checkout from the anaconda git repository:
+
+    (vagrant guest machine) $ git clone https://github.com/DamnWidget/anaconda
+    (vagrant guest machine) $ cd anaconda
+    (vagrant guest machine) $ git checkout vagrant_server
+
+### Configure your vagrant_server
+
+Now that you have a fresh copy of the vagrant server you can edit the configuration file to adapt it to your needs (you can configure vagrant support in three different ways, take a look at the next sections to know how to configure network properly).
+
+The vagrant_server configuration file is just a python script that defines the value of four variables:
+```python
+python_interpreter = "python3"        # the python interpreter to use
+project = "MyAmazingProject"          # the name of the project (mainly for logging purposes)
+extra_paths = None                    # homologous to regular anaconda extra_paths (they must live in the guest machine)
+port = '19360'                        # the port to listen on (must be a string)
+```
+
+### Starting the vagrant_server
+
+Now we can just start the server executing with any python interpreter the `server.py` file in the root of the `vagrant_server` branch:
+
+    (vagrant guest machine) $ python server.py
+
+### Configure Sublime Text 3 project
 
 Vagrant environments work only per-project, that means there is no a global anaconda vagrant configuration. Anaconda will try to use always the local python interpreter if not specific project configuration is provided so the user will always provide a valid project configuration file in order to use vagrant support with anaconda.
 
@@ -23,6 +51,10 @@ A vagrant configured anaconda project looks like this
     }
 }
 ```
+
+### Restart your Sublime Text 3
+
+Anaconda can't switch from regular to vagrant so you will need to restart your Sublime Text 3
 
 ## Vagrant Network configuration
 
@@ -78,7 +110,8 @@ In this case we don't have to specify the address of our guest machine in the an
     ...
     "network": {
         "mode": "public",
-        "port": 19360
+        "port": 19360,
+        "interface": "eth1"   // this optional parameter is used to discover the right IP where to connect with
     },
 ```
 
