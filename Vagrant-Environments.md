@@ -26,7 +26,7 @@ port = '19360'                        # the port to listen on (must be a string)
 
 ### Starting the vagrant_server
 
-Now we can just start the server executing with any python interpreter (mainly the one that we want to autocomplete and lint for) the `server.py` file in the root of the `vagrant_server` branch:
+Now we can just start the server executing with any python interpreter the `server.py` file in the root of the `vagrant_server` branch:
 
     (vagrant guest machine) $ python server.py
 
