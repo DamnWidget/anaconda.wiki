@@ -65,7 +65,7 @@ Vagrant support works only when vagrant network is properly configured, the poss
 Forwarded ports allow you to access a port on your host machine and have all data forwarded to a port on the guest machine, over either TCP or UDP. Configure one is as easy as set the right configuration in your `Vagranfile`:
 
 ```ruby
-config.vm.network :forwarded_port, guest: 1936, host: 19360
+config.vm.network :forwarded_port, guest: 19360, host: 1936
 ```
 
 Then you can configure your anaconda to use this port in your local host to connect to the guest machine jsonserver:
