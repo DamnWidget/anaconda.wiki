@@ -11,3 +11,9 @@ Anaconda advanced use or configuration topics
 
 #### [Using Vagrant commands](https://github.com/DamnWidget/anaconda/wiki/Using-Vagrant-commands)
 #### [Using a remote python interpreter through Vagrant](https://github.com/DamnWidget/anaconda/wiki/Vagrant-Environments)
+
+# Anaconda Tests Suite Runner
+
+Anaconda include a test suite runner that can be fine tuned to adapt it to any need.
+
+#### [Using the test runner](https://github.com/DamnWidget/anaconda/wiki/Using-test-runner)
