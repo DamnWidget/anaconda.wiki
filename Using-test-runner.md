@@ -82,7 +82,7 @@ Normally, to run a test suite built with Twisted's trial you need to pass a top 
             "test_command": "trial",
             "test_delimeter": ".",  // ":" by default
             "test_project_path": "myproject",
-            "test_virtualenv": "$HOME/.virtualenvs/myproject/bin/activate"
+            "test_virtualenv": "$HOME/.virtualenvs/myproject"
 	}
 }
 ```
