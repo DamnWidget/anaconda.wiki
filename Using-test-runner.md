@@ -75,7 +75,7 @@ Normally, to run a test suite built with Twisted's trial you need to pass a top 
 {
   "settings": {
     "test_command": "trial",
-    "test_delimeter": ".",  // ":" by default
+    "test_delimeter": ".",
     "test_project_path": "myproject",
     "test_virtualenv": "$HOME/.virtualenvs/myproject"
   }
@@ -83,7 +83,7 @@ Normally, to run a test suite built with Twisted's trial you need to pass a top 
 ```
 
 #### Django and nose2
-*Apply `test_[before/after]_command`s to source a virtualenv if required*
+* Apply `test_[before/after]_command`s to source a virtualenv if required
 
 ```json
 {
