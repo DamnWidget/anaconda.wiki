@@ -58,18 +58,14 @@ Normally, to run a test suite built with Twisted's trial you need to pass a top 
 }
 ```
 
-#### Run Twisted's Trial using before and after commands for virtualenv
+#### Test using a virtualenv
 
 ```json
 {
-	...
-	"settings": {
-            "test_command": "trial",
-            "test_delimeter": ".",  // ":" by default
-            "test_project_path": "myproject",
-            "test_before_command": "source $HOME/.virtualenvs/myproject/bin/activate",
-            "test_after_command": "deactivate"
-	}
+  "settings": {
+    "test_before_command": "source $HOME/.virtualenvs/myproject/bin/activate",
+    "test_after_command": "deactivate"
+  }
 }
 ```
 
@@ -77,25 +73,24 @@ Normally, to run a test suite built with Twisted's trial you need to pass a top 
 
 ```json
 {
-	...
-	"settings": {
-            "test_command": "trial",
-            "test_delimeter": ".",  // ":" by default
-            "test_project_path": "myproject",
-            "test_virtualenv": "$HOME/.virtualenvs/myproject"
-	}
+  "settings": {
+    "test_command": "trial",
+    "test_delimeter": ".",  // ":" by default
+    "test_project_path": "myproject",
+    "test_virtualenv": "$HOME/.virtualenvs/myproject"
+  }
 }
 ```
 
 #### Django and nose2
+*Apply `test_[before/after]_command`s to source a virtualenv if required*
 
 ```json
 {
-        ...
-	"settings": {
-            "test_command": "./manage.py test --settings=tests.settings --noinput",
-            "test_delimeter": ".",  // ":" by default,
-	}
+  "settings": {
+    "test_command": "./manage.py test --settings=tests.settings --noinput",
+    "test_delimeter": "."
+  }
 }
 ```
 
@@ -103,20 +98,19 @@ Normally, to run a test suite built with Twisted's trial you need to pass a top 
 
 ```json
 {
-        ...
-	"settings": {
-            "test_command": "python -m unittest discover",
-	}
+  "settings": {
+    "test_command": "python -m unittest discover",
+  }
 }
 ```
 
 #### Run tests from child directory
+*Must be an absolute path*
 
 ```json
 {
-        ...
-	"settings": {
-            "test_root": "/home/me/project_root/django_root" // Must be absolute
-	}
+  "settings": {
+    "test_root": "/home/me/project_root/django_root"
+  }
 }
 ```
