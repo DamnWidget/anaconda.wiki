@@ -94,7 +94,7 @@ Normally, to run a test suite built with Twisted's trial you need to pass a top 
         ...
 	"settings": {
             "test_command": "./manage.py test --settings=tests.settings --noinput",
-            "test_delimeter": ".",  // ":" by default
+            "test_delimeter": ".",  // ":" by default,
 	}
 }
 ```
@@ -106,6 +106,17 @@ Normally, to run a test suite built with Twisted's trial you need to pass a top 
         ...
 	"settings": {
             "test_command": "python -m unittest discover",
+	}
+}
+```
+
+#### Run tests from child directory
+
+```json
+{
+        ...
+	"settings": {
+            "test_root": "/home/me/project_root/django_root" // Must be absolute
 	}
 }
 ```
