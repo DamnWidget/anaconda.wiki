@@ -20,7 +20,10 @@ If your interpreter is ok, next step is check that your ST3 is able to connect t
 To check the connectivity follow these three simple steps:
 1. Install netcat in your system (if you use Windows you can find Windows binary [here](https://eternallybored.org/misc/netcat/))
 2. Open a terminal and write `nc -l -p 1234` that will make netcat to listen up to anything that is sent to the port 1234 in your local machine
-3. Open the Sublime Text 3 console and write: `import socket; s = socket.socket(socket.AF_INET, socket.SOCK_STREAM); s.connect(('localhost', 1234)); s.send(bytes('Hello World!\n', 'utf8')); s.close()`
+3. Open the Sublime Text 3 console and write:
+```python
+import socket; s = socket.socket(socket.AF_INET, socket.SOCK_STREAM); s.connect(('localhost', 1234)); s.send(bytes('Hello World!\n', 'utf8')); s.close()
+```
 
 If your ST3 can connect to your local machine you will get a `Hello World!` in your terminal and the netcat that we setup in that step should be now terminated.
 
