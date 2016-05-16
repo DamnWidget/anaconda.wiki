@@ -20,111 +20,157 @@ Change `{local_anaconda_installation}` to the path where anaconda is installed i
 Change `{mount_point}` to whatever directory inside your guest machine that you want to mount it, for example `/anaconda`
 
 So for example to share the anaconda local installation directory using OS X as host and the default config in `Vagrantfile` and using the vagrant home as mount point you should use something like:
+
 ```ruby
 config.vm.synced_folder '~/Library/Application Support/Sublime Text 3/Packages/Anaconda' '~/anaconda'
 ```
 
-### Configure your vagrant_server
 
-Now that you have a fresh copy of the vagrant server you can edit the configuration file to adapt it to your needs (you can configure vagrant support in three different ways, take a look at the next sections to know how to configure network properly).
+### Configure your Anaconda to use your Vagrant Environment
 
-The vagrant_server configuration file is just a python script that defines the value of four variables:
-```python
-python_interpreter = "python3"        # the python interpreter to use
-project = "MyAmazingProject"          # the name of the project (mainly for logging purposes)
-extra_paths = None                    # homologous to regular anaconda extra_paths (they must live in the guest machine)
-port = '19360'                        # the port to listen on (must be a string)
-```
-
-### Starting the vagrant_server
-
-Now we can just start the server executing with any python interpreter the `server.py` file in the root of the `vagrant_server` branch:
-
-    (vagrant guest machine) $ python server.py
-
-### Configure Sublime Text 3 project
-
-Vagrant environments work only per-project, that means there is no a global anaconda vagrant configuration. Anaconda will try to use always the local python interpreter if not specific project configuration is provided so the user will always provide a valid project configuration file in order to use vagrant support with anaconda.
-
-A vagrant configured anaconda project looks like this
-```json
-{
-    ...
-    "settings": {
-        "vagrant_environment": {
-            "directory": "~/vagrant",       // Directory where the Vagranfile is located in your local machine
-            "machine": "Ubuntu-12.0",       // if no machine is provided default is used
-            "network": {
-                "mode": "private",          // configured vagrant network mode
-                "address": "192.168.5.10",  // guest machine IP address
-                "port": 19360               // guest machine port
-            }
-        }       
-    }
-}
-```
-
-### Restart your Sublime Text 3
-
-Anaconda can't switch from regular to vagrant so you will need to restart your Sublime Text 3
-
-## Vagrant Network configuration
-
-Vagrant support works only when vagrant network is properly configured, the possible valid configurations are shown below
-
-### Forwarded Port
-
-Forwarded ports allow you to access a port on your host machine and have all data forwarded to a port on the guest machine, over either TCP or UDP. Configure one is as easy as set the right configuration in your `Vagranfile`:
+To tell anaconda to use your vagrant environment instead of your local one we just need to change our `python_interpreter` setting, anaconda uses a non standard URI format to configure Vagrant enviroments, the formas is as follows:
 
 ```ruby
-config.vm.network :forwarded_port, guest: 19360, host: 1936
+vagrant://{machine_name}:{port}/{path_to_local_Vagrantfile_dir}?{options}
 ```
 
-Then you can configure your anaconda to use this port in your local host to connect to the guest machine jsonserver:
-
+So for example, if we want to use our vagrant guest in a forwarded port we could use the URI:
 ```json
-    ...
-    "network": {
-        "mode": "forwarded",
-        "port": 1936
-    },
+"python_interpreter": "vagrant://default:19360~/projects/my_project?network=forwarded"
 ```
 
-### Private Networks
+The above `python_interpreter` will try to start an anaconda's `json minserver` using the by default Python interpreter in the guest machine (python) on the by default anaconda's guest machine shared folder (/anaconda) and connect to `localhost:19360` where it's port should be forwarded.
+
+The different configuration options that you can pass to it are:
+
+| Option | Meaning |
+| --- | --- |
+| network | Network topology to use, it could be one of forwarded, private or public |
+| address | Used to specify the address that anaconda should connect, this is used in conjunction with `network=private` |
+| dev | Used to specify which network interface to use when using public topologies (`network=public`) |
+| shared | Used to specify the location of the anaconda code in the guest machine |
+| interpreter | Used to specify the path to the Python interpreter in the guest machine |
+| extra | Used to specify extra folders to add to the code paths in the guest machine |
+
+As this maybe a bit hard to understand you can find ready to use `Vagrantfiles` and `python_environments` in the next section to help the reader to understand how it works, it is really easy.
+
+### Ready to use examples
+
+This section contains ready to use examples, you can use them or modify them to adapt to your own specific needs.
+*Note*: In all this examples we assume the `Vagrantfile` is in an imaginary location at the user home `~/my_project`
+
+#### Local Forwarded Port using Defaults
+
+Forwarded ports allow you to access a port on your host machine and have all data forwarded to a port on the guest machine, over either TCP or UDP. Configure one is as easy as set the right configuration in your `Vagranfile`.
+
+Anaconda expects to find the anaconda plugin directory in the guest machine in `/anaconda` for POSIX systems or `C:\\anaconda` for Windows (this location can be configured), it also uses the default `python` interpreter if no interpreter is provided. This is the aspect of a valid vagrant file to work in that default scenario (obviously, the vagrant guest must have a Python interpreter installed and available in the `vagrant` user path):
+
+##### Vagrantfile
+```ruby
+Vagrant.configure(2) do |config|
+    config.vm.box = "precise64"
+    config.vm.network :forwarded_port, guest: 19360, host: 19360
+    config.vm.synced_folder = '~/Library/Application Support/Sublime Text 3/Packages/Anaconda', '/anaconda' 
+end
+```
+##### Anaconda's Python Interpreter 
+```json
+"python_interpreter": "vagrant://default:19360~/my_project?network=forwarded"
+```
+
+#### Private Network using Defaults
 
 Private networks allow you to access your guest machine by some address that is not publicly accessible from the global internet. You can configure a private network for your guest machine using setting up the `vm.network` option in your `Vagrantfile`, for example:
 
+##### Vagrantfile
 ```ruby
+Vagrant.configure(2) do |config|
+    config.vm.box = "precise64"
     config.vm.network "private_network", ip: "192.168.5.10"
+    config.vm.synced_folder = '~/Library/Application Support/Sublime Text 3/Packages/Anaconda', '/anaconda' 
+end
 ```
-
-You have to specify a vagrant netowork configuration in your anaconda configuration, for private networks it should be:
+##### Anaconda's Python Interpreter 
 ```json
-    ...
-    "network": {
-        "mode": "private",
-        "address": "192.168.5.10",
-        "port": 19360
-    },
+"python_interpreter": "vagrant://default:19360~/my_project?network=private&address=192.168.5.10"
 ```
+We tell anaconda to connect to the address `192.168.5.10` using the query option `address`
 
-### Public Networks
+#### Public Network using Defaults
 
 Public networks allow your guest machines to be allocated from others hosts in your local network (or event from the internet). To configure a public network just set the `vm.network` config option in your `Vagrantfile` like:
 
-```ruby
-config.vm.network :public_network
-```
+##### Vagrantfile
 
-In this case we don't have to specify the address of our guest machine in the anaconda configuration (mainly because we don't know it):
+```ruby
+Vagrant.configure(2) do |config|
+    config.vm.box = "precise64"
+    config.vm.network "pubic_network"
+    config.vm.synced_folder = '~/Library/Application Support/Sublime Text 3/Packages/Anaconda', '/anaconda' 
+end
+```
+##### Anaconda's Python Interpreter
 
 ```json
-    ...
-    "network": {
-        "mode": "public",
-        "port": 19360,
-        "interface": "eth1"   // this optional parameter is used to discover the right IP where to connect with
-    },
+"python_interpreter": "vagrant://default:19360~/my_project?network=public&dev=eth1"
+```
+When the vagrant network mode is set as public, anaconda will discover the guest IP address through the vagrant ssh command in the local machine this is why we have to specify the guest interface device that is gonna set it's IP (`eth1` in this example).
+
+#### Use a custom Python interpreter
+
+If we want to use an specific Python interpreter in the guest machine (this is the equivalent to set the `python_interpreter` to some specific interpreter in a local configuration) we can just setup the `interpreter` query option.
+
+```json
+"python_interpreter": "vagrant://default:19360~/my_project?network=forwarded&interpreter=~/.virtualenv/myenv/bin/python"
+```
+Anaconda will try to execute the Python interpreter located in `~/.virtualenv/myenv/bin/python` in the guest machine.
+
+#### Add extra paths 
+
+You can add extra paths just adding them to the `extra_paths` configuration like in your regular anaconda configuration or you can pass them in your URI, you can also mix both, for example:
+
+```json
+"python_interpreter": "vagrant://default:19360~/my_project?network=forwarded&extra=~/my_firs_project&extra=~/my_second_project"
+```
+You can add multiple extra paths defining more than one `extra` query option as is shown in the example
+
+#### Specify another shared folder mount point
+
+To specify another mount point for the anaconda code, we have to modify both `Vagrantfile` and `python_interpreter`:
+
+##### Vagrantfile
+
+```ruby
+    config.vm.synced_folder = '~/Library/Application Support/Sublime Text 3/Packages/Anaconda', '/home/vagrant/anaconda' 
+```
+##### Anaconda's Python Interpreter
+
+```json
+"python_interpreter": "vagrant://default:19360~/my_project?network=forwarded&shared=/home/vagrant/anaconda"
 ```
 
-When the vagrant network mode is set as public, anaconda will discover the guest IP address through the `vagrant ssh` command in the local machine.
+#### Using an user different than vagrant
+In some situations the user could need to use an specific user in the guest machine, that could be easily done adding the user and password to the network location part in the URI so for example to use the user `maya` with password `12345` we could simple add:
+
+```json
+"python_interpreter": "vagrant://maya:12345@default:19360~/my_project?network=forwarded"
+```
+
+### Advanced Users
+
+Anaconda will try to start it's minimified JsonServer in your guest environment using `vagrant ssh` command for you, if you are a vagrant advanced user or you need to use some specific configuration or simply you want to have control yourself of the `minserver.py` script and how it is executed you can totally bypass the anaconda process startup and it will just try to connect to the guest but ignoring any startup preparation.
+
+In order to bypass anaconda startups you just need to pass the `manual` option with whatever value that you want
+
+```json
+"python_interpreter": "vagrant://default:19360~/my_project?manual=1"
+```
+Using the config above anaconda will just try to connect to `localhost:19360`.
+
+You can also bypass anaconda startup options using a regular anaconda remote worker instead of a vagrant one:
+
+```json
+"python_interpreter" "tcp://localhost:19360" 
+```
+
+*Note*: Take into account that in both scenarios you *must* start the `minserver.py` manually before to start Sublime Text 3 or anaconda will fail (and complain about).
