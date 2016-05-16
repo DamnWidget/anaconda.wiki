@@ -13,7 +13,7 @@ git clone http://github.com/DamnWidget/anaconda
 
 ## Start the anaconda `minserver.py`
 
-The regular anaconda JsonServer just don't work in remote environments for that, anaconda also distributes a minified version of the JsonSeever called `minserver.py` you must execute it with the Python interpreter that you want to use to lint and complete your code, the following are the `minserver.py` options:
+The regular anaconda JsonServer just don't work in remote environments for that, anaconda also distributes a minified version of the JsonServer called `minserver.py` you must execute it with the Python interpreter that you want to use to lint and complete your code, the following are the `minserver.py` options:
 
 ```
 Usage: minserver.py -p <project> -e <extra_paths> port
