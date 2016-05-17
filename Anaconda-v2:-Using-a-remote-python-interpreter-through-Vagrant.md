@@ -28,15 +28,15 @@ config.vm.synced_folder '~/Library/Application Support/Sublime Text 3/Packages/A
 
 ### Configure your Anaconda to use your Vagrant Environment
 
-To tell anaconda to use your vagrant environment instead of your local one we just need to change our `python_interpreter` setting, anaconda uses a non standard URI format to configure Vagrant enviroments, the formas is as follows:
+To tell anaconda to use your vagrant environment instead of your local one we just need to change our `python_interpreter` setting, anaconda uses a non standard URI format to configure Vagrant environments, the formats is as follows:
 
 ```ruby
-vagrant://{machine_name}:{port}/{path_to_local_Vagrantfile_dir}?{options}
+vagrant://{machine_name}:{port}?{options}
 ```
 
 So for example, if we want to use our vagrant guest in a forwarded port we could use the URI:
 ```json
-"python_interpreter": "vagrant://default:19360~/projects/my_project?network=forwarded"
+"python_interpreter": "vagrant://default:19360?network=forwarded"
 ```
 
 The above `python_interpreter` will try to start an anaconda's `json minserver` using the by default Python interpreter in the guest machine (python) on the by default anaconda's guest machine shared folder (/anaconda) and connect to `localhost:19360` where it's port should be forwarded.
@@ -57,7 +57,6 @@ As this maybe a bit hard to understand you can find ready to use `Vagrantfiles` 
 ### Ready to use examples
 
 This section contains ready to use examples, you can use them or modify them to adapt to your own specific needs.
-*Note*: In all this examples we assume the `Vagrantfile` is in an imaginary location at the user home `~/my_project`
 
 #### Local Forwarded Port using Defaults
 
@@ -75,7 +74,7 @@ end
 ```
 ##### Anaconda's Python Interpreter 
 ```json
-"python_interpreter": "vagrant://default:19360~/my_project?network=forwarded"
+"python_interpreter": "vagrant://default:19360?network=forwarded"
 ```
 
 #### Private Network using Defaults
@@ -92,7 +91,7 @@ end
 ```
 ##### Anaconda's Python Interpreter 
 ```json
-"python_interpreter": "vagrant://default:19360~/my_project?network=private&address=192.168.5.10"
+"python_interpreter": "vagrant://default:19360?network=private&address=192.168.5.10"
 ```
 We tell anaconda to connect to the address `192.168.5.10` using the query option `address`
 
@@ -112,7 +111,7 @@ end
 ##### Anaconda's Python Interpreter
 
 ```json
-"python_interpreter": "vagrant://default:19360~/my_project?network=public&dev=eth1"
+"python_interpreter": "vagrant://default:19360?network=public&dev=eth1"
 ```
 When the vagrant network mode is set as public, anaconda will discover the guest IP address through the vagrant ssh command in the local machine this is why we have to specify the guest interface device that is gonna set it's IP (`eth1` in this example).
 
@@ -121,7 +120,7 @@ When the vagrant network mode is set as public, anaconda will discover the guest
 If we want to use an specific Python interpreter in the guest machine (this is the equivalent to set the `python_interpreter` to some specific interpreter in a local configuration) we can just setup the `interpreter` query option.
 
 ```json
-"python_interpreter": "vagrant://default:19360~/my_project?network=forwarded&interpreter=~/.virtualenv/myenv/bin/python"
+"python_interpreter": "vagrant://default:19360?network=forwarded&interpreter=~/.virtualenv/myenv/bin/python"
 ```
 Anaconda will try to execute the Python interpreter located in `~/.virtualenv/myenv/bin/python` in the guest machine.
 
@@ -130,7 +129,7 @@ Anaconda will try to execute the Python interpreter located in `~/.virtualenv/my
 You can add extra paths just adding them to the `extra_paths` configuration like in your regular anaconda configuration or you can pass them in your URI, you can also mix both, for example:
 
 ```json
-"python_interpreter": "vagrant://default:19360~/my_project?network=forwarded&extra=~/my_firs_project&extra=~/my_second_project"
+"python_interpreter": "vagrant://default:19360?network=forwarded&extra=~/my_firs_project&extra=~/my_second_project"
 ```
 You can add multiple extra paths defining more than one `extra` query option as is shown in the example
 
@@ -146,14 +145,14 @@ To specify another mount point for the anaconda code, we have to modify both `Va
 ##### Anaconda's Python Interpreter
 
 ```json
-"python_interpreter": "vagrant://default:19360~/my_project?network=forwarded&shared=/home/vagrant/anaconda"
+"python_interpreter": "vagrant://default:19360?network=forwarded&shared=/home/vagrant/anaconda"
 ```
 
 #### Using an user different than vagrant
 In some situations the user could need to use an specific user in the guest machine, that could be easily done adding the user and password to the network location part in the URI so for example to use the user `maya` with password `12345` we could simple add:
 
 ```json
-"python_interpreter": "vagrant://maya:12345@default:19360~/my_project?network=forwarded"
+"python_interpreter": "vagrant://maya:12345@default:19360?network=forwarded"
 ```
 
 ### Advanced Users
@@ -163,7 +162,7 @@ Anaconda will try to start it's minimified JsonServer in your guest environment 
 In order to bypass anaconda startups you just need to pass the `manual` option with whatever value that you want
 
 ```json
-"python_interpreter": "vagrant://default:19360~/my_project?manual=1"
+"python_interpreter": "vagrant://default:19360?manual=1"
 ```
 Using the config above anaconda will just try to connect to `localhost:19360`.
 
