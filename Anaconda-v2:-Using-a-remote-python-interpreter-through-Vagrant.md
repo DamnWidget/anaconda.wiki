@@ -155,6 +155,18 @@ In some situations the user could need to use an specific user in the guest mach
 "python_interpreter": "vagrant://maya:12345@default:19360?network=forwarded"
 ```
 
+### Mapping directories
+
+Some of the anaconda's IDE features can't simple work when using vagrant, docker or a remote host that runs the `minserver.py` because even if the environments share directories and code (common case), the paths are different and the `minsever.py` is not able to find files to parse or the `Sublime Text 3` can't find files to jump to.
+
+A simple example of this problem is as follows, imagine that we configured our vagrant environment to use a forwarded port and share the local or host directory `/home/user/projects/myproject` as `/MyProject` in the vagrant guest machine. Then we write a class `A` in `/home/user/projects/myproject/class_a.py` and a class `B` in `/home/user/projects/myproject/class_b.py` that import `A`, if we try to use `Doc`, `Signature Tooltips` or `Goto` to any symbol defined in `A` from `B`, what ST3 is gonna send to the `minserver.py` is something like: Execute command `<command>` in handler `jedi` with parameters `code=...`, `line_number=y`, `column=x`, `filename`=`/home/user/projects/myprojects/class_b.py`, `charset=utf8`, obviously, the file path is wrong as that path simply doesn't exists in the vagrant guest.
+
+To minimize (completely solve it is just not possible) this problem effects, you can provide a series of (local, remote) paths to make anaconda try to map always that is possible paths between local and remote files. So for example to fix our scenario above we can use the following vagrant URI:
+```json
+"vagrant://default:19360?network=forwarded&pathmap=/home/user/projects/myproject,/MyProject"
+```
+Anaconda will try to map the paths always that is possible (and safe), you can add multiple paths adding the `pathmap` query parameter more than once.
+
 ### Advanced Users
 
 Anaconda will try to start it's minimified JsonServer in your guest environment using `vagrant ssh` command for you, if you are a vagrant advanced user or you need to use some specific configuration or simply you want to have control yourself of the `minserver.py` script and how it is executed you can totally bypass the anaconda process startup and it will just try to connect to the guest but ignoring any startup preparation.
