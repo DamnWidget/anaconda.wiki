@@ -69,7 +69,7 @@ Exactly the same but with a different port
 
 We think this one is the best approach to follow, if you are not used to the `docker-compose` command take look at it's [documentation](https://docs.docker.com/compose/) in the docker website. In short, `docker-compose` allow us to define and run multi container isolated environments with docker.
 
-We are gonna borrow the [getting started](https://docs.docker.com/compose/gettingstarted/) so go there and follow the instructions until you finalize the step 3. If you followed the tutorial you will have a directory that contains four files: `app.py`, `docker-compose.yml`, `Dockerfile` and `requirements.txt` now edit `docker-compose.yml` file, we are gonna add a new container there.
+We are gonna borrow their [getting started](https://docs.docker.com/compose/gettingstarted/) tutorial so go there and follow the instructions until you finalize the step 3. If you followed the tutorial you will have a directory that contains four files: `app.py`, `docker-compose.yml`, `Dockerfile` and `requirements.txt` now edit `docker-compose.yml` file, we are gonna add a new container there.
 
 Add the new container to the `services` definition after the redis entry with the contents below (be careful with the spaces as them have meaning in the YAML format):
 
@@ -87,7 +87,7 @@ Add the new container to the `services` definition after the redis entry with th
 
 As we used `composetest_web` as our base image, we should have the `/code` volume available so we pass it as fourth parameter to our `minserver` invocation so Jedi will be able to complete code in our application.
 
-Not you can go forward the step four of the `docker-compose` getting started guide and run `docker-compose up` to start the environment.
+Now you can go forward the step four of the `docker-compose` getting started guide and run `docker-compose up` to start the environment.
 
 **note**: change the left side of the volume path to whatever path your anaconda is installed on.
 
