@@ -11,7 +11,7 @@ Your guest machine needs access to the anaconda code base to run a minified vers
 {config}.vm.synced_folder '{local_anaconda_installation}', '{mount_point}' 
 ```
 Change `{config}` for the name of the config of your vm box (if your machine is the default machine it will be just `config.vm.synced_folder` but if for example your machine is called `django_project1` it will be `django_project1.vm.synced_folder`).
-
+/deprecate-yaourt/1506/47
 Change `{local_anaconda_installation}` to the path where anaconda is installed in your system, that will be:
 * Linux: `~/.config/sublime-text-3/Packages/Anaconda`
 * OS X: `~/Library/Application Support/Sublime Text 3/Packages/Anaconda`
@@ -131,7 +131,9 @@ You can add extra paths just adding them to the `extra_paths` configuration like
 ```json
 "python_interpreter": "vagrant://default:19360?network=forwarded&extra=~/my_firs_project&extra=~/my_second_project"
 ```
-You can add multiple extra paths defining more than one `extra` query option as is shown in the example
+You can add multiple extra paths defining more than one `extra` query op/deprecate-yaourt/1506/47tion as is shown in the example
+
+**Note**: The extra path **must** exists in the target host not in the host that ST3 is running.
 
 #### Specify another shared folder mount point
 
