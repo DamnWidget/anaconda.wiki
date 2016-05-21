@@ -49,7 +49,7 @@ In many situation we will have already a container executing our code so we can 
 docker exec -d dd94c34814f5 /opt/anaconda/anaconda_server/docker/start python 19360 some_project
 ```
 
-The `-d` option tells docker to run this command in detached mode, the second parameter `dd94c34814f5` is our container ID and the this and last parameter is our command. Take into account that `exec` will not be able to mount volumes so the anaconda code **must** be already a volume in the container that we are executing the command.
+The `-d` option tells docker to run this command in detached mode, the second parameter `dd94c34814f5` is our container ID and the third and last parameter is our command. Take into account that `exec` will not be able to mount volumes so the anaconda code **must** be already a volume in the container that we are executing the command.
 
 #### The `python_interpreter`
 
