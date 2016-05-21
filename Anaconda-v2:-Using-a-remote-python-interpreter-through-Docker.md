@@ -8,7 +8,7 @@ We are gonna present here different ways to connect your anaconda with Docker, s
 
 ### Run anaconda's minserver in it's own container
 
-If you just need to use the Python interpreter installed in the composer you can just run a new container that executes the anaconda's minserver with the desired interpreter and set the `python_interpreter` to point with a tcp remote connection to your container.
+If you just need to use the Python interpreter installed in the container you can just run a new container that executes the anaconda's minserver with the desired interpreter and set the `python_interpreter` to point with a tcp remote connection to your container.
 
 #### Run the container
 For this example we are  gonna use the generic `python:2.7` docker image but it will work for whatever docker image that contains a valid Python installation. The command to run our container will look like this:
