@@ -91,6 +91,8 @@ Now you can go forward the step four of the `docker-compose` getting started gui
 
 **note**: change the left side of the volume path to whatever path your anaconda is installed on.
 
+**example**: you can take a look at this [gist complete example](https://gist.github.com/DamnWidget/3e58cec118879ed7baa08dc283e162a0)
+
 #### The `python_interpreter`
 
 The python interpreter is not more difficult
