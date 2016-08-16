@@ -131,7 +131,7 @@ You can add extra paths just adding them to the `extra_paths` configuration like
 ```json
 "python_interpreter": "vagrant://default:19360?network=forwarded&extra=~/my_firs_project&extra=~/my_second_project"
 ```
-You can add multiple extra paths defining more than one `extra` query op/deprecate-yaourt/1506/47tion as is shown in the example
+You can add multiple extra paths defining more than one `extra` query option as is shown in the example
 
 **Note**: The extra path **must** exists in the target host not in the host that ST3 is running.
 
