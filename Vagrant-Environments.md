@@ -1,3 +1,7 @@
+## Important
+This wiki information is valid only for Anaconda 1.x and is currently **DEPRECATED**, please, refer to the wiki page about [how to setup Vagrant environments for Anaconda v2](https://github.com/DamnWidget/anaconda/wiki/Anaconda-v2:-Using-a-remote-python-interpreter-through-Vagrant)
+
+## DEPRECATED
 Anaconda can use vagrant boxes environments to lint and complete your code. Some IDE utilities will not work when vagrant environments are in use, for example the Goto IDE command will not work if you try to go to a file that is stored in the vagrant box.
 
 ## Vagrant guest machine preparation
