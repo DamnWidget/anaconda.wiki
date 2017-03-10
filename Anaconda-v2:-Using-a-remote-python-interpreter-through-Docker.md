@@ -36,7 +36,7 @@ Et voila our anaconda will use our container.
 
 **note**: the address `172.17.0.2` is the address that docker assigns automatically to it's first container in it's by default `bridge` network, using it we don't have the need to expose the minserver port, if we want to expose the port to the host we should run the docker command as
 ```bash
-docker run -d --rm -v ~/.config/sublime_text_3/Packages/Anaconda:/opt/anaconda -v ~/my_project:/my_project -p 9999:9999 python:2.7 /opt/anaconda/anaconda_server/docker/start python 19360 docker_project
+docker run -d --rm -v ~/.config/sublime_text_3/Packages/Anaconda:/opt/anaconda -v ~/my_project:/my_project -p 9999:9999 python:2.7 /opt/anaconda/anaconda_server/docker/start python 9999 docker_project
 ```
 
 Then we could use `"tcp://localhost:9999...."` as our intrepreter
