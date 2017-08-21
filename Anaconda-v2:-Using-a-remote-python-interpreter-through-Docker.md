@@ -84,6 +84,7 @@ Add the new container to the `services` definition after the redis entry with th
             - web
         entrypoint: /opt/anaconda/anaconda_server/docker/start python 19360 docker_project /code
 ```
+**note**: you may need to make anaconda_server/docker/start script executable with chmod
 
 As we used `composetest_web` as our base image, we should have the `/code` volume available so we pass it as fourth parameter to our `minserver` invocation so Jedi will be able to complete code in our application.
 
