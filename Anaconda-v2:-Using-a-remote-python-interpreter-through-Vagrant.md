@@ -22,7 +22,7 @@ Change `{mount_point}` to whatever directory inside your guest machine that you 
 So for example to share the anaconda local installation directory using OS X as host and the default config in `Vagrantfile` and using the vagrant home as mount point you should use something like:
 
 ```ruby
-config.vm.synced_folder '~/Library/Application Support/Sublime Text 3/Packages/Anaconda' '~/anaconda'
+config.vm.synced_folder '~/Library/Application Support/Sublime Text 3/Packages/Anaconda', '~/anaconda'
 ```
 
 
